@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>JR EMPRESTA | Crédito Flexível - Simulador Avançado | Taxa 13,45%</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, 'Poppins', sans-serif;
+            background: #eaedf2;  /* Fundo banco profissional */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Fundo com ondas suaves e grão sutil (tom bancário) */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 10% 20%, rgba(0, 40, 70, 0.02) 0%, rgba(0, 20, 40, 0.01) 100%);
+            z-index: -2;
+        }
+
+        /* Decoração profissional: linhas de grid suaves */
+        body::after {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: repeating-linear-gradient(90deg, rgba(0, 35, 55, 0.02) 0px, rgba(0, 35, 55, 0.02) 1px, transparent 1px, transparent 60px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* animação sutil de fundo flutuante (micro partículas bancárias) */
+        .bg-abstract {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .bg-abstract .orb {
+            position: absolute;
+            background: radial-gradient(circle, rgba(0, 82, 120, 0.08), transparent);
+            border-radius: 50%;
+            filter: blur(40px);
+            animation: floatOrb 18s infinite alternate ease-in-out;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate(0, 0) scale(1); opacity: 0.3; }
+            100% { transform: translate(40px, -30px) scale(1.2); opacity: 0.6; }
+        }
+
+        /* Container principal estilo card bancário premium */
+        .container {
+            width: 100%;
+            max-width: 600px;
+            z-index: 20;
+            position: relative;
+            transition: all 0.2s;
+        }
+
+        /* Card principal: clean, sombra elegante, bordas arredondadas */
+        .bank-card {
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 2rem 1.8rem 2.2rem;
+            box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.25), 0 1px 2px rgba(0, 0, 0, 0.02);
+            backdrop-filter: blur(0px);
+            transition: transform 0.25s ease, box-shadow 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .bank-card:hover {
+            box-shadow: 0 30px 55px -15px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Cabeçalho institucional */
+        .header-bank {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+            padding-bottom: 0.75rem;
+            border-bottom: 2px solid #f0f3f9;
+        }
+
+        .brand {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .jr-name {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #0a2942;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #0b2b44, #164a6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .slogan {
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #5f7f9e;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-credito {
+            background: #eef5ff;
+            border-radius: 40px;
+            padding: 0.35rem 1rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #0b5e7e;
+            border: 1px solid rgba(27, 100, 120, 0.2);
+            backdrop-filter: blur(2px);
+        }
+
+        .badge-credito span {
+            font-size: 0.9rem;
+            margin-right: 4px;
+        }
+
+        h1 {
+            font-size: 1.9rem;
+            font-weight: 700;
+            margin: 1rem 0 0.25rem 0;
+            color: #0a2942;
+            letter-spacing: -0.3px;
+        }
+
+        .sub-bank {
+            font-size: 0.8rem;
+            color: #5e7e9c;
+            border-left: 3px solid #2c9baf;
+            padding-left: 12px;
+            margin-bottom: 1.8rem;
+            font-weight: 450;
+        }
+
+        /* inputs grupo com estilo moderno */
+        .input-group {
+            margin-bottom: 1.8rem;
+        }
+
+        .input-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1f4868;
+            margin-bottom: 0.65rem;
+            letter-spacing: -0.2px;
+        }
+
+        .input-wrapper-modern {
+            display: flex;
+            align-items: center;
+            background: #f8fafd;
+            border: 1px solid #e2edf2;
+            border-radius: 1.2rem;
+            padding: 0.2rem 1rem;
+            transition: all 0.2s;
+        }
+
+        .input-wrapper-modern:focus-within {
+            border-color: #2c9baf;
+            box-shadow: 0 0 0 3px rgba(44, 155, 175, 0.2);
+            background: white;
+        }
+
+        .currency-mark {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #247b97;
+            margin-right: 4px;
+        }
+
+        .input-field {
+            width: 100%;
+            background: transparent;
+            border: none;
+            padding: 0.9rem 0.2rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #0a2b3c;
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: #b5cddf;
+            font-weight: 400;
+        }
+
+        /* slider estilo corporativo */
+        .slider-modern {
+            margin-top: 0.8rem;
+        }
+
+        input[type="range"] {
+            width: 100%;
+            height: 5px;
+            -webkit-appearance: none;
+            background: #dce7f0;
+            border-radius: 12px;
+            outline: none;
+        }
+
+        input[type="range"]:focus {
+            outline: none;
+        }
+
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #ffffff;
+            border-radius: 50%;
+            border: 2px solid #1c7e9b;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: 0.1s;
+        }
+
+        .range-caption {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 6px;
+            font-size: 0.7rem;
+            color: #7a99b3;
+            font-weight: 500;
+        }
+
+        .limit-info {
+            font-size: 0.7rem;
+            color: #5f8dad;
+            text-align: right;
+            margin-top: 6px;
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        /* Banner da taxa fixa clean com destaque para 13,45% */
+        .tax-banner {
+            background: #f0f9fe;
+            border-radius: 1.5rem;
+            padding: 0.75rem 1rem;
+            margin: 1rem 0 1.5rem;
+            text-align: center;
+            border: 1px solid #cde5ef;
+            transition: all 0.2s;
+        }
+
+        .tax-rate-modern {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #136b87;
+            letter-spacing: -0.5px;
+        }
+
+        .tax-rate-modern small {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #3f7794;
+        }
+
+        /* Resultado com design limpo e cards */
+        .result-panel {
+            background: #f9fcfd;
+            border-radius: 1.5rem;
+            padding: 1rem 1.2rem;
+            margin: 1rem 0 1.8rem;
+            border: 1px solid #e5f0f5;
+            box-shadow: inset 0 1px 2px rgba(0,0,0,0.02), 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .row-result {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            padding: 0.7rem 0;
+            border-bottom: 1px solid #e2edf2;
+        }
+
+        .row-result:last-child {
+            border-bottom: none;
+        }
+
+        .label-result {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #527a99;
+        }
+
+        .value-result {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #103e58;
+        }
+
+        .parcela-highlight {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #0c6b8c;
+        }
+
+        .total-highlight {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #0e4b66;
+        }
+
+        /* botão principal com ação profissional */
+        .btn-simular {
+            width: 100%;
+            background: linear-gradient(95deg, #0f5b78, #1c7b9b);
+            border: none;
+            padding: 1rem;
+            border-radius: 3rem;
+            font-weight: 700;
+            font-size: 1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 6px 14px rgba(0, 60, 80, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-simular:hover {
+            background: linear-gradient(95deg, #0e4c64, #166e8b);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 22px rgba(0, 70, 90, 0.2);
+        }
+
+        .btn-simular:active {
+            transform: translateY(1px);
+        }
+
+        .footer-bank {
+            text-align: center;
+            font-size: 0.65rem;
+            margin-top: 1.5rem;
+            color: #8dafc9;
+        }
+
+        /* toast moderno */
+        .toast-modern {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(10px);
+            background: #1f3f4d;
+            backdrop-filter: blur(12px);
+            padding: 10px 24px;
+            border-radius: 60px;
+            color: #edf7fa;
+            font-weight: 500;
+            border: 1px solid #4ab3cf;
+            z-index: 300;
+            transition: opacity 0.25s, transform 0.2s;
+            pointer-events: none;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            font-family: monospace;
+            letter-spacing: 0.2px;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        @media (max-width: 520px) {
+            .bank-card {
+                padding: 1.5rem;
+            }
+            h1 {
+                font-size: 1.6rem;
+            }
+            .jr-name {
+                font-size: 1.5rem;
+            }
+            .parcela-highlight {
+                font-size: 1.3rem;
+            }
+            .toast-modern {
+                font-size: 0.7rem;
+                white-space: nowrap;
+                padding: 8px 16px;
+            }
+            .limit-info {
+                flex-wrap: wrap;
+            }
+        }
+
+        /* animação sutil de entrada */
+        @keyframes cardEntry {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .container {
+            animation: cardEntry 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+        }
+
+        /* destaque número de parcelas */
+        .input-group input[type="number"] {
+            -moz-appearance: textfield;
+        }
+        .input-group input[type="number"]::-webkit-inner-spin-button, 
+        .input-group input[type="number"]::-webkit-outer-spin-button {
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+<div class="bg-abstract">
+    <div class="orb" style="width: 280px; height: 280px; bottom: -80px; left: -90px; animation-duration: 22s;"></div>
+    <div class="orb" style="width: 320px; height: 320px; top: -100px; right: -60px; background: radial-gradient(circle, rgba(44,155,175,0.05), transparent); animation-duration: 25s;"></div>
+</div>
+<div class="container">
+    <div class="bank-card">
+        <div class="header-bank">
+            <div class="brand">
+                <div class="jr-name">JR EMPRESTA</div>
+                <div class="slogan">🔐 crédito inteligente e ágil</div>
+            </div>
+            <div class="badge-credito">
+                <span>🏦</span> Crédito Flexível
+            </div>
+        </div>
+
+        <h1>Simule seu empréstimo</h1>
+        <div class="sub-bank">Valores personalizados com condições exclusivas e taxa fixa de 13,45% a.m.</div>
+
+        <!-- Valor do empréstimo -->
+        <div class="input-group">
+            <label>💰 Valor necessário (R$)</label>
+            <div class="input-wrapper-modern">
+                <span class="currency-mark">R$</span>
+                <input type="number" id="loanAmount" class="input-field" value="2000" step="100" min="300" max="5000" placeholder="0,00">
+            </div>
+            <div class="slider-modern">
+                <input type="range" id="loanSlider" min="300" max="5000" step="100" value="2000">
+                <div class="range-caption">
+                    <span>R$ 300</span>
+                    <span>R$ 2.500</span>
+                    <span>R$ 5.000</span>
+                </div>
+            </div>
+            <div class="limit-info">
+                <span>🔒 Limite máximo: R$ 5.000</span>
+                <span>✔️ Mínimo R$ 300</span>
+            </div>
+        </div>
+
+        <!-- Parcelas (máx 10x) -->
+        <div class="input-group">
+            <label>📆 Parcelas mensais (até 10x)</label>
+            <div class="input-wrapper-modern">
+                <input type="number" id="installmentsNumber" class="input-field" value="6" step="1" min="1" max="10">
+                <span style="margin-left: 8px; font-weight: 600; color:#1f6c8a;">x</span>
+            </div>
+            <div class="slider-modern">
+                <input type="range" id="installmentsSlider" min="1" max="10" step="1" value="6">
+                <div class="range-caption">
+                    <span>1x</span>
+                    <span>3x</span>
+                    <span>6x</span>
+                    <span>10x (máx)</span>
+                </div>
+            </div>
+            <div class="limit-info">
+                <span>📌 Máximo de 10 parcelas</span>
+                <span>🔁 Sem taxa de adesão</span>
+            </div>
+        </div>
+
+        <!-- Taxa fixa informativa com 13,45% destacado -->
+        <div class="tax-banner">
+            <div style="font-size: 0.7rem; color:#4f8faa;">✨ taxa fixa especial</div>
+            <div class="tax-rate-modern">13,45% <small>ao mês</small></div>
+            <div style="font-size: 0.65rem; margin-top: 4px;">Sistema Price • juros calculados automaticamente</div>
+        </div>
+
+        <!-- Painel de resultados (dinâmico) -->
+        <div class="result-panel" id="resultArea">
+            <div class="row-result">
+                <span class="label-result">💰 Valor solicitado</span>
+                <span class="value-result" id="displayAmount">R$ 2.000,00</span>
+            </div>
+            <div class="row-result">
+                <span class="label-result">📆 Parcelas</span>
+                <span class="value-result" id="displayInstallments">6x</span>
+            </div>
+            <div class="row-result">
+                <span class="label-result">🔁 Taxa mensal fixa</span>
+                <span class="value-result">13,45%</span>
+            </div>
+            <div class="row-result">
+                <span class="label-result">💵 Valor da parcela</span>
+                <span class="value-result parcela-highlight" id="monthlyPayment">R$ --,--</span>
+            </div>
+            <div class="row-result">
+                <span class="label-result">📊 Total a pagar (com juros)</span>
+                <span class="value-result total-highlight" id="totalAmount">R$ --,--</span>
+            </div>
+            <div class="row-result">
+                <span class="label-result">📈 Juros totais</span>
+                <span class="value-result" id="totalInterest">R$ --,--</span>
+            </div>
+        </div>
+
+        <!-- Botão de simulação principal -->
+        <button id="simulateBtn" class="btn-simular">
+            <span>📊</span> Atualizar simulação <span>⚡</span>
+        </button>
+        <div class="footer-bank">
+            🛡️ Simulação sem compromisso • Taxa fixa 13,45% a.m • Crédito Flexível JR EMPRESTA
+        </div>
+    </div>
+</div>
+<div id="toastModern" class="toast-modern">✅ Simulação atualizada</div>
+
+<script>
+    (function() {
+        // ============================================================
+        // TAXA FIXA ATUALIZADA PARA 13,45% AO MÊS (conforme solicitado)
+        // ============================================================
+        const TAXA_MENSAL_PERCENT = 13.45;
+        const TAXA_DECIMAL = TAXA_MENSAL_PERCENT / 100; // 0.1345
+        
+        const MAX_LOAN = 5000;
+        const MIN_LOAN = 300;
+        const MAX_INSTALLMENTS = 10;
+        const MIN_INSTALLMENTS = 1;
+        
+        // DOM elements
+        const loanInput = document.getElementById('loanAmount');
+        const loanSlider = document.getElementById('loanSlider');
+        const installmentsInput = document.getElementById('installmentsNumber');
+        const installmentsSlider = document.getElementById('installmentsSlider');
+        const displayAmountSpan = document.getElementById('displayAmount');
+        const displayInstallmentsSpan = document.getElementById('displayInstallments');
+        const monthlyPaymentSpan = document.getElementById('monthlyPayment');
+        const totalAmountSpan = document.getElementById('totalAmount');
+        const totalInterestSpan = document.getElementById('totalInterest');
+        const simulateBtn = document.getElementById('simulateBtn');
+        const toastEl = document.getElementById('toastModern');
+        
+        // Cálculo Price (juros compostos) com validação robusta
+        function calcularPrice(pv, n, taxaDecimal) {
+            if (pv <= 0 || n <= 0) return null;
+            if (taxaDecimal === 0) {
+                const parcela = pv / n;
+                return { parcela, total: pv, jurosTotal: 0 };
+            }
+            const factor = Math.pow(1 + taxaDecimal, n);
+            // Previne divisão por zero ou valores inconsistentes
+            if (!isFinite(factor) || factor === 1) return null;
+            const pmt = pv * ((taxaDecimal * factor) / (factor - 1));
+            if (!isFinite(pmt)) return null;
+            const totalPago = pmt * n;
+            const jurosTotal = totalPago - pv;
+            return {
+                parcela: pmt,
+                total: totalPago,
+                jurosTotal: jurosTotal
+            };
+        }
+        
+        // Formatação BRL
+        function formatMoney(value) {
+            return value.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        }
+        
+        function enforceLoan(value) {
+            let v = parseFloat(value);
+            if (isNaN(v)) v = MIN_LOAN;
+            return Math.min(MAX_LOAN, Math.max(MIN_LOAN, v));
+        }
+        
+        function enforceInstallments(value) {
+            let v = parseInt(value, 10);
+            if (isNaN(v)) v = MIN_INSTALLMENTS;
+            return Math.min(MAX_INSTALLMENTS, Math.max(MIN_INSTALLMENTS, v));
+        }
+        
+        // Função central de atualização completa com opção de toast
+        function updateSimulation(showToastMessage = false, customMessage = null) {
+            let rawLoan = loanInput.value;
+            let loan = enforceLoan(rawLoan);
+            let rawInst = installmentsInput.value;
+            let inst = enforceInstallments(rawInst);
+            
+            // Sincronizar todos os campos
+            loanInput.value = loan;
+            loanSlider.value = loan;
+            installmentsInput.value = inst;
+            installmentsSlider.value = inst;
+            
+            // Calcular com a taxa fixa 13,45%
+            const result = calcularPrice(loan, inst, TAXA_DECIMAL);
+            if (result && isFinite(result.parcela) && isFinite(result.total) && result.parcela > 0) {
+                displayAmountSpan.innerText = formatMoney(loan);
+                displayInstallmentsSpan.innerText = `${inst}x`;
+                monthlyPaymentSpan.innerText = formatMoney(result.parcela);
+                totalAmountSpan.innerText = formatMoney(result.total);
+                totalInterestSpan.innerText = formatMoney(result.jurosTotal);
+                
+                if (showToastMessage) {
+                    let msg = customMessage || `✨ Taxa 13,45%: ${formatMoney(result.parcela)} em ${inst}x • simulação atualizada`;
+                    showToast(msg);
+                }
+            } else {
+                monthlyPaymentSpan.innerText = "R$ --,--";
+                totalAmountSpan.innerText = "R$ --,--";
+                totalInterestSpan.innerText = "R$ --,--";
+                if (showToastMessage) showToast("⚠️ Ajuste os valores dentro do limite (R$300 a R$5.000 / 1 a 10x)", false);
+            }
+        }
+        
+        let toastTimeout = null;
+        function showToast(message, isSuccess = true) {
+            if (!toastEl) return;
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastEl.style.visibility = "visible";
+            toastEl.style.opacity = "1";
+            toastEl.style.transform = "translateX(-50%) translateY(0px)";
+            toastEl.innerText = message || "📈 Simulação atualizada";
+            toastEl.style.backgroundColor = isSuccess ? "#1f4e64" : "#8b5a2b";
+            toastTimeout = setTimeout(() => {
+                if (toastEl) {
+                    toastEl.style.opacity = "0";
+                    toastEl.style.transform = "translateX(-50%) translateY(10px)";
+                    setTimeout(() => {
+                        if (toastEl && toastEl.style.opacity === "0") toastEl.style.visibility = "hidden";
+                    }, 200);
+                }
+            }, 2500);
+        }
+        
+        // EVENTOS DE SINCRONIA (sliders e inputs)
+        function syncLoanFromInput() {
+            let val = enforceLoan(loanInput.value);
+            loanInput.value = val;
+            loanSlider.value = val;
+            updateSimulation(false);
+        }
+        
+        function syncLoanFromSlider() {
+            let val = parseFloat(loanSlider.value);
+            val = enforceLoan(val);
+            loanInput.value = val;
+            loanSlider.value = val;
+            updateSimulation(false);
+        }
+        
+        function syncInstallmentsFromInput() {
+            let val = enforceInstallments(installmentsInput.value);
+            installmentsInput.value = val;
+            installmentsSlider.value = val;
+            updateSimulation(false);
+        }
+        
+        function syncInstallmentsFromSlider() {
+            let val = parseInt(installmentsSlider.value, 10);
+            val = enforceInstallments(val);
+            installmentsInput.value = val;
+            installmentsSlider.value = val;
+            updateSimulation(false);
+        }
+        
+        // Eventos de alteração dos campos
+        loanInput.addEventListener('input', syncLoanFromInput);
+        loanSlider.addEventListener('input', syncLoanFromSlider);
+        installmentsInput.addEventListener('input', syncInstallmentsFromInput);
+        installmentsSlider.addEventListener('input', syncInstallmentsFromSlider);
+        
+        // Validação extra ao perder foco (change) para notificar caso ultrapasse limites
+        loanInput.addEventListener('change', function() {
+            let val = parseFloat(this.value);
+            let original = val;
+            let corrected = enforceLoan(val);
+            if (original !== corrected) {
+                if (original > MAX_LOAN) showToast(`⚠️ O valor máximo permitido é R$ ${MAX_LOAN.toFixed(2)}. Ajustado automaticamente.`, false);
+                if (original < MIN_LOAN) showToast(`💡 O valor mínimo é R$ ${MIN_LOAN.toFixed(2)}. Valor ajustado.`, false);
+                this.value = corrected;
+                loanSlider.value = corrected;
+                updateSimulation(true);
+            } else {
+                updateSimulation(false);
+            }
+        });
+        
+        installmentsInput.addEventListener('change', function() {
+            let val = parseInt(this.value, 10);
+            let original = val;
+            let corrected = enforceInstallments(val);
+            if (original !== corrected) {
+                if (original > MAX_INSTALLMENTS) showToast(`📆 Máximo de parcelas é ${MAX_INSTALLMENTS}x. Ajustado.`, false);
+                if (original < MIN_INSTALLMENTS) showToast(`🔁 Mínimo de 1 parcela. Ajustado.`, false);
+                this.value = corrected;
+                installmentsSlider.value = corrected;
+                updateSimulation(true);
+            } else {
+                updateSimulation(false);
+            }
+        });
+        
+        // Botão de simulação: atualiza e mostra toast informativo com a taxa atual (13,45%)
+        simulateBtn.addEventListener('click', () => {
+            // garantir que os valores estejam sincronizados com limites antes de calcular
+            let loanVal = enforceLoan(loanInput.value);
+            let instVal = enforceInstallments(installmentsInput.value);
+            loanInput.value = loanVal;
+            loanSlider.value = loanVal;
+            installmentsInput.value = instVal;
+            installmentsSlider.value = instVal;
+            
+            const result = calcularPrice(loanVal, instVal, TAXA_DECIMAL);
+            if (result && result.parcela > 0) {
+                updateSimulation(true, `💎 JR EMPRESTA • Taxa fixa 13,45%: ${formatMoney(result.parcela)} em ${instVal}x`);
+                // pequena animação no botão
+                simulateBtn.style.transform = "scale(0.97)";
+                setTimeout(() => { simulateBtn.style.transform = ""; }, 130);
+            } else {
+                updateSimulation(true, "⚠️ Verifique os limites: R$300 a R$5.000 e 1 a 10 parcelas");
+            }
+        });
+        
+        // Valores iniciais: R$ 2.000,00 e 6 parcelas (dentro dos limites)
+        function init() {
+            const defaultLoan = 2000;
+            const defaultInst = 6;
+            loanInput.value = defaultLoan;
+            loanSlider.value = defaultLoan;
+            installmentsInput.value = defaultInst;
+            installmentsSlider.value = defaultInst;
+            updateSimulation(false);
+            setTimeout(() => {
+                showToast("🏦 JR EMPRESTA | Taxa fixa de 13,45% a.m • Simulador profissional", true);
+            }, 500);
+        }
+        
+        init();
+        
+        // Evitar caracteres inválidos nos campos numéricos
+        loanInput.addEventListener('keydown', (e) => {
+            if (e.key === '-' || e.key === 'e') e.preventDefault();
+        });
+        installmentsInput.addEventListener('keydown', (e) => {
+            if (e.key === '-' || e.key === 'e' || e.key === '.') e.preventDefault();
+        });
+    })();
+</script>
+</body>
+</html>
